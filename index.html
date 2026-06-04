@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sportomic Arena Booking Engine</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ───────── NAVBAR ───────── -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+            <path d="M2 12h20"/>
+          </svg>
+        </div>
+        <span class="brand-name">Sportomic<span class="brand-accent">.</span></span>
+      </div>
+      <div class="nav-controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ───────── HERO ───────── -->
+  <header class="hero">
+    <div class="hero-badge">Arena Booking Engine</div>
+    <h1 class="hero-title">Smart Turf Availability <span class="gradient-text">Dashboard</span></h1>
+    <p class="hero-subtitle">Real-time court configuration &amp; overlap-aware booking for multi-format arenas.</p>
+  </header>
+
+  <!-- ───────── MAIN CONTENT ───────── -->
+  <main class="container">
+
+    <!-- ── STATS BAR ── -->
+    <section class="stats-bar">
+      <div class="stat-card stat-available">
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value" id="statAvailable">5</span>
+          <span class="stat-label">Available</span>
+        </div>
+      </div>
+      <div class="stat-card stat-booked">
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value" id="statBooked">0</span>
+          <span class="stat-label">Booked</span>
+        </div>
+      </div>
+      <div class="stat-card stat-blocked">
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value" id="statBlocked">0</span>
+          <span class="stat-label">Blocked</span>
+        </div>
+      </div>
+      <div class="stat-card stat-total">
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value" id="statTotal">5</span>
+          <span class="stat-label">Total Courts</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ARENA SECTIONS ── -->
+    <div class="arena-grid">
+
+      <!-- 7v7 Courts -->
+      <section class="arena-section">
+        <div class="section-header">
+          <div class="section-icon section-icon-large">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div>
+            <h2 class="section-title">7v7 Courts</h2>
+            <p class="section-subtitle">Large format &bull; 2 arenas</p>
+          </div>
+        </div>
+        <div class="court-cards" id="courts7v7">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- 5v5 Courts -->
+      <section class="arena-section">
+        <div class="section-header">
+          <div class="section-icon section-icon-small">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div>
+            <h2 class="section-title">5v5 Courts</h2>
+            <p class="section-subtitle">Small format &bull; 3 arenas</p>
+          </div>
+        </div>
+        <div class="court-cards" id="courts5v5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ── ARENA OCCUPANCY VISUALIZATION ── -->
+    <section class="occupancy-section">
+      <h2 class="panel-title">Arena Occupancy Visualization</h2>
+      <div class="occupancy-visual">
+        <div class="turf-diagram">
+          <div class="turf-outline" id="turfOutline">
+            <div class="turf-label">Physical Turf Ground</div>
+            <div class="turf-zones" id="turfZones">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+        <div class="occupancy-bar-container">
+          <div class="occupancy-bar-label">
+            <span>Occupancy Rate</span>
+            <span id="occupancyPercent">0%</span>
+          </div>
+          <div class="occupancy-bar">
+            <div class="occupancy-fill" id="occupancyFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTROLS ── -->
+    <section class="controls-section">
+      <button class="btn btn-reset" id="resetBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Reset All Bookings
+      </button>
+    </section>
+
+    <!-- ── BOOKING SUMMARY + HISTORY ── -->
+    <div class="panels-grid">
+      <section class="panel">
+        <h2 class="panel-title">Booking Summary</h2>
+        <div class="summary-content" id="bookingSummary">
+          <div class="empty-state">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <p>No bookings yet. Click a court's <strong>Book</strong> button to get started.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Booking History</h2>
+        <div class="history-content" id="bookingHistory">
+          <div class="empty-state">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <p>Booking actions will appear here with timestamps.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── LOGIC EXPLANATION ── -->
+    <section class="panel logic-section">
+      <h2 class="panel-title">Overlap Logic Explained</h2>
+      <div class="logic-grid">
+        <div class="logic-card">
+          <div class="logic-badge">1 × 5v5 Booked</div>
+          <ul class="logic-list">
+            <li class="blocked-item">1 × 7v7 court <strong>blocked</strong></li>
+            <li class="available-item">2 × 5v5 courts <strong>available</strong></li>
+            <li class="available-item">1 × 7v7 court <strong>available</strong></li>
+          </ul>
+        </div>
+        <div class="logic-card">
+          <div class="logic-badge">2 × 5v5 Booked</div>
+          <ul class="logic-list">
+            <li class="blocked-item">Both 7v7 courts <strong>blocked</strong></li>
+            <li class="available-item">1 × 5v5 court <strong>available</strong></li>
+          </ul>
+        </div>
+        <div class="logic-card">
+          <div class="logic-badge">1 × 7v7 Booked</div>
+          <ul class="logic-list">
+            <li class="blocked-item">2 × 5v5 courts <strong>blocked</strong></li>
+            <li class="available-item">1 × 5v5 court <strong>available</strong></li>
+            <li class="available-item">1 × 7v7 court <strong>available</strong></li>
+          </ul>
+        </div>
+        <div class="logic-card">
+          <div class="logic-badge">2 × 7v7 Booked</div>
+          <ul class="logic-list">
+            <li class="blocked-item">All 5v5 courts <strong>blocked</strong></li>
+            <li class="blocked-item">No arenas <strong>available</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TEST CASES ── -->
+    <section class="panel">
+      <h2 class="panel-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Test Cases
+      </h2>
+      <div class="test-cases">
+        <table class="test-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Action</th>
+              <th>7v7 T1</th>
+              <th>7v7 T2</th>
+              <th>5v5 T1</th>
+              <th>5v5 T2</th>
+              <th>5v5 T3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Book 5v5 T1</td><td class="tc-blocked">Blocked</td><td class="tc-avail">Available</td><td class="tc-booked">Booked</td><td class="tc-avail">Available</td><td class="tc-avail">Available</td></tr>
+            <tr><td>2</td><td>Book 5v5 T1 + T2</td><td class="tc-blocked">Blocked</td><td class="tc-blocked">Blocked</td><td class="tc-booked">Booked</td><td class="tc-booked">Booked</td><td class="tc-avail">Available</td></tr>
+            <tr><td>3</td><td>Book 7v7 T1</td><td class="tc-booked">Booked</td><td class="tc-avail">Available</td><td class="tc-blocked">Blocked</td><td class="tc-blocked">Blocked</td><td class="tc-avail">Available</td></tr>
+            <tr><td>4</td><td>Book 7v7 T1 + T2</td><td class="tc-booked">Booked</td><td class="tc-booked">Booked</td><td class="tc-blocked">Blocked</td><td class="tc-blocked">Blocked</td><td class="tc-blocked">Blocked</td></tr>
+            <tr><td>5</td><td>Book 5v5 T1 + 7v7 T2</td><td class="tc-blocked">Blocked</td><td class="tc-booked">Booked</td><td class="tc-booked">Booked</td><td class="tc-blocked">Blocked</td><td class="tc-blocked">Blocked</td></tr>
+            <tr><td>6</td><td>Reset All</td><td class="tc-avail">Available</td><td class="tc-avail">Available</td><td class="tc-avail">Available</td><td class="tc-avail">Available</td><td class="tc-avail">Available</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── EDGE CASES HANDLED ── -->
+    <section class="panel edge-section">
+      <h2 class="panel-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Edge Cases Handled
+      </h2>
+      <div class="edge-grid">
+        <div class="edge-card">
+          <div class="edge-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+          <div class="edge-content">
+            <h3 class="edge-title">Duplicate Booking Prevention</h3>
+            <p class="edge-desc">Attempting to book an already-booked court is rejected with a clear error toast notification. State remains unchanged.</p>
+          </div>
+        </div>
+        <div class="edge-card">
+          <div class="edge-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div class="edge-content">
+            <h3 class="edge-title">Blocked Court Booking Prevention</h3>
+            <p class="edge-desc">Courts blocked by overlapping bookings display a disabled button and red badge. Click attempts show an informative error toast.</p>
+          </div>
+        </div>
+        <div class="edge-card">
+          <div class="edge-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </div>
+          <div class="edge-content">
+            <h3 class="edge-title">Dynamic Recalculation</h3>
+            <p class="edge-desc">After every booking or reset, the entire availability matrix is recalculated from scratch, ensuring no stale or inconsistent states persist.</p>
+          </div>
+        </div>
+        <div class="edge-card">
+          <div class="edge-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </div>
+          <div class="edge-content">
+            <h3 class="edge-title">Reset Consistency</h3>
+            <p class="edge-desc">Reset restores all 5 courts to "Available", clears visual indicators, updates stats, and logs the action in history. State persists correctly after reload.</p>
+          </div>
+        </div>
+        <div class="edge-card">
+          <div class="edge-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="edge-content">
+            <h3 class="edge-title">Overlap Conflict Handling</h3>
+            <p class="edge-desc">Mixed bookings (e.g., 5v5 T1 + 7v7 T2) are resolved correctly using spatial overlap mapping. Conflicting courts are blocked without overwriting booked states.</p>
+          </div>
+        </div>
+        <div class="edge-card">
+          <div class="edge-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div class="edge-content">
+            <h3 class="edge-title">localStorage Persistence</h3>
+            <p class="edge-desc">Court states and booking history survive page reloads. Corrupted or malformed localStorage data is gracefully handled with try-catch fallback.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROJECT SCREENSHOTS ── -->
+    <section class="panel screenshots-section">
+      <h2 class="panel-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Project Screenshots
+      </h2>
+      <div class="screenshots-grid">
+        <div class="screenshot-card">
+          <div class="screenshot-placeholder">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>Main Dashboard</span>
+          </div>
+          <div class="screenshot-info">
+            <h4>Dashboard Overview</h4>
+            <p>Full view with all courts available, stats, and occupancy visualization.</p>
+          </div>
+          <img class="screenshot-img" src="screenshots/dashboard.png" alt="Main Dashboard" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <div class="screenshot-card">
+          <div class="screenshot-placeholder">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Booking Example</span>
+          </div>
+          <div class="screenshot-info">
+            <h4>Active Booking State</h4>
+            <p>Courts showing booked, blocked, and available states simultaneously.</p>
+          </div>
+          <img class="screenshot-img" src="screenshots/booking-example.png" alt="Booking Example" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <div class="screenshot-card">
+          <div class="screenshot-placeholder">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>Mobile View</span>
+          </div>
+          <div class="screenshot-info">
+            <h4>Responsive Mobile Layout</h4>
+            <p>Adaptive single-column layout optimized for small screens.</p>
+          </div>
+          <img class="screenshot-img" src="screenshots/mobile-view.png" alt="Mobile Responsive View" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <div class="screenshot-card">
+          <div class="screenshot-placeholder">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Edge Cases</span>
+          </div>
+          <div class="screenshot-info">
+            <h4>Edge Case Demonstration</h4>
+            <p>Mixed booking scenario showing overlap conflict resolution.</p>
+          </div>
+          <img class="screenshot-img" src="screenshots/edge-cases.png" alt="Edge Case Demonstration" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ───────── FOOTER ───────── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+            <path d="M2 12h20"/>
+          </svg>
+        </div>
+        <span class="footer-brand-text">Sportomic<span class="brand-accent">.</span> Arena Booking Engine</span>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-developer">
+        <span class="footer-dev-label">Developed by</span>
+        <span class="footer-dev-name">Ganesh Kalagi</span>
+      </div>
+      <div class="footer-socials">
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="footerYear">2026</span> Ganesh Kalagi. All rights reserved.</span>
+        <span class="footer-tech">Built with HTML &bull; CSS &bull; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ───────── TOAST CONTAINER ───────── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
